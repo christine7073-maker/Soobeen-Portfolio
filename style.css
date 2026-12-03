@@ -729,3 +729,15 @@ main { padding:110px 4.5% 40px; min-height:calc(100vh - 65px); }
   transform: translate(-50%, -50%);
   transition: width 0.2s ease, height 0.2s ease;
 }
+/* Hide custom red cursor on mobile and touch devices */
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+
+  body,
+  a,
+  button {
+    cursor: auto !important;
+  }
+}
