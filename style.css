@@ -741,3 +741,23 @@ main { padding:110px 4.5% 40px; min-height:calc(100vh - 65px); }
     cursor: auto !important;
   }
 }
+@media (max-width: 768px) {
+  .work-meta {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    width: 100%;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .work-title {
+    min-width: 0;
+    text-align: left;
+  }
+
+  .work-year {
+    text-align: right;
+    white-space: nowrap;
+  }
+}
