@@ -711,36 +711,52 @@ main { padding:110px 4.5% 40px; min-height:calc(100vh - 65px); }
     max-width: 100%;
   }
 }
-/* Custom Red Cursor */
-* {
-  cursor: none !important;
+
+/* Custom Red Cursor — Desktop only */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    background: #ed2929;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease;
+  }
 }
 
-.custom-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 9px;
-  height: 9px;
-  background: #ed2929;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99999;
-  transform: translate(-50%, -50%);
-  transition: width 0.2s ease, height 0.2s ease;
-}
-/* Hide custom red cursor on mobile and touch devices */
+/* Hide custom cursor and title hover effects on touch devices */
 @media (hover: none), (pointer: coarse) {
   .custom-cursor {
     display: none !important;
   }
 
+  *,
   body,
   a,
   button {
     cursor: auto !important;
   }
+
+  /* Remove red dot before work titles */
+  .work-title::before,
+  .work-title::after,
+  .work-meta::before,
+  .work-meta::after {
+    display: none !important;
+    content: none !important;
+  }
 }
+
+/* Mobile work layout */
 @media (max-width: 768px) {
   .work-meta {
     display: grid;
